@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="./static/css/index.css">
   <style>
     .icon svg { width: 1em; height: 1em; fill: currentColor; }
-    .results-band .item { overflow: hidden; border: 1px solid #bbb; border-radius: 10px; font-size: 0; }
-    .results-band video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
-    .results-band .label { font-size: 0.9rem; color: #555; text-align: center; margin-top: 0.4rem; font-family: 'Google Sans', sans-serif; }
+    .results-band video { border-radius: 10px; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: 50% 0%; }
+    .results-band .label { font-size: 0.9rem; color: #555; text-align: center; margin-bottom: 0.4rem; font-family: 'Google Sans', sans-serif; }
+    .hover-hint { color: #555; margin-bottom: 0.75rem; }
     .figure-img { width: 100%; border-radius: 6px; }
     .button[disabled] { pointer-events: none; }
     .figure-caption { margin-top: 0.75rem; }
@@ -73,18 +73,19 @@
 <section class="hero is-light is-small results-band">
   <div class="hero-body">
     <div class="container is-max-desktop">
+      <p class="has-text-centered is-size-6 hover-hint">Hover over a video to pause it and plot the reconstructed spectrum at the cursor.</p>
       <div class="columns">
         <div class="column">
-          <div class="item"><video autoplay muted loop playsinline poster="videos/red_box_poster.jpg"><source src="videos/red_box.mp4" type="video/mp4"></video></div>
           <p class="label">Real</p>
+          <div class="item"><video autoplay muted loop playsinline poster="videos/red_box_poster.jpg" data-spectra="videos/red_box.bin"><source src="videos/red_box.mp4" type="video/mp4"></video></div>
         </div>
         <div class="column">
-          <div class="item"><video autoplay muted loop playsinline poster="videos/flower_cloth_poster.jpg"><source src="videos/flower_cloth.mp4" type="video/mp4"></video></div>
           <p class="label">Real</p>
+          <div class="item"><video autoplay muted loop playsinline poster="videos/flower_cloth_poster.jpg" data-spectra="videos/flower_cloth_white_balanced.bin"><source src="videos/flower_cloth.mp4" type="video/mp4"></video></div>
         </div>
         <div class="column">
-          <div class="item"><video autoplay muted loop playsinline poster="videos/dynaspec_cloth_poster.jpg"><source src="videos/dynaspec_cloth.mp4" type="video/mp4"></video></div>
           <p class="label">Synthetic</p>
+          <div class="item"><video autoplay muted loop playsinline poster="videos/dynaspec_cloth_poster.jpg" data-spectra="videos/dynaspec_cloth.bin"><source src="videos/dynaspec_cloth.mp4" type="video/mp4"></video></div>
         </div>
       </div>
       <h2 class="subtitle has-text-centered teaser">
@@ -160,6 +161,32 @@
   </div>
 </section>
 
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Example raw measurement. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Example raw measurement</h2>
+        <div class="content has-text-justified">
+          <p>
+            Our dual-camera system has three coordinate systems: the color camera's, the monochrome camera's, and the SLM's. We calibrate both cameras' coordinates to the SLM coordinates, then reconstruct the hypercube on the SLM's coordinates. A function, L<sub>real</sub>, maps the spatio-spectral measurements on the monochrome camera, y<sub>mono</sub>, to a sparse hypercube on the SLM's coordinates, x&#770;<sub>sampled</sub>.
+          </p>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-two-thirds">
+            <img class="figure-img" src="assets/smear_offset_removed.jpg" loading="lazy" alt="Monochrome spectral smear measurement of a printed box after offset removal.">
+          </div>
+        </div>
+        <div class="content has-text-justified figure-caption">
+          <p>
+            Spatio-spectral measurement, y<sub>mono</sub>, after offset removal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
@@ -187,5 +214,6 @@
   </div>
 </footer>
 
+<script src="./static/js/spectrum-hover.js"></script>
 </body>
 </html>
