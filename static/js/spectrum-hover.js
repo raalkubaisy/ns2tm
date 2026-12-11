@@ -45,18 +45,6 @@
     });
   }
 
-  // Where the video's pixels land inside its box, honouring CSS object-fit (fill, contain, cover) and object-position,
-  // so the cursor maps to the right pixel even when the video is cropped or letterboxed to match its neighbours.
-  function fitBoxFor(video, rect, vw, vh) {
-    var cs = getComputedStyle(video), f = cs.objectFit, rw = rect.width, rh = rect.height;
-    if (f === 'fill' || !vw || !vh) return {sx: rw / vw, sy: rh / vh, ox: 0, oy: 0};
-    var s = f === 'cover' ? Math.max(rw / vw, rh / vh) : f === 'none' ? 1 :
-            f === 'scale-down' ? Math.min(1, rw / vw, rh / vh) : Math.min(rw / vw, rh / vh);
-    var pos = cs.objectPosition.split(' '), dw = vw * s, dh = vh * s;
-    function off(v, free) { return /%$/.test(v) ? free * parseFloat(v) / 100 : parseFloat(v) || 0; }
-    return {sx: s, sy: s, ox: off(pos[0] || '50%', rw - dw), oy: off(pos[1] || '50%', rh - dh)};
-  }
-
   function el(tag, attrs, parent) {
     var e = document.createElementNS(SVG, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -82,13 +70,6 @@
     var svg = el('svg', {}, plot);
 
     var data = null, loading = null, inside = false, last = null;
-    // Time of the frame actually on screen. video.currentTime can lag the shown frame by one after pause(),
-    // so where the browser supports requestVideoFrameCallback we use the presented frame's mediaTime.
-    var shownTime = null;
-    if (video.requestVideoFrameCallback) {
-      var onFrame = function (now, meta) { shownTime = meta.mediaTime; if (inside) update(); video.requestVideoFrameCallback(onFrame); };
-      video.requestVideoFrameCallback(onFrame);
-    }
 
     function ensure() {
       if (!loading) {
@@ -108,12 +89,10 @@
       if (!data || !last || !inside) return;
       var d = data, rect = video.getBoundingClientRect();
       var vw = video.videoWidth || d.W * d.scale, vh = video.videoHeight || d.H * d.scale;
-      var fit = fitBoxFor(video, rect, vw, vh);
-      var col = Math.floor((last.x - rect.left - fit.ox) / fit.sx / d.scale);
-      var row = Math.floor((last.y - rect.top - fit.oy) / fit.sy / d.scale);
+      var col = Math.floor((last.x - rect.left) / rect.width * vw / d.scale);
+      var row = Math.floor((last.y - rect.top) / rect.height * vh / d.scale);
       if (row < 0 || col < 0 || row >= d.H || col >= d.W) return;
-      var tNow = shownTime !== null ? shownTime : video.currentTime;
-      var frame = Math.min(d.frame_time.length - 1, Math.max(0, Math.floor(tNow * d.fps + 1e-3)));
+      var frame = Math.min(d.frame_time.length - 1, Math.max(0, Math.floor(video.currentTime * d.fps + 1e-3)));
       var ti = d.frame_time[frame], k = d.measured_frame[ti];
       var nr = d.grid_rows.length, nc = d.grid_cols.length, L = d.L;
       var gi = Math.min(nr - 1, Math.max(0, Math.round((row - d.grid_rows[0]) / d.step)));
@@ -130,21 +109,19 @@
         for (l = 0; l < L; l++) meas[l] *= s;
       }
       // markers on the video
-      var dpr = devicePixelRatio;
-      canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
-      var ctx = canvas.getContext('2d'), sx_ = d.scale * fit.sx * dpr, sy_ = d.scale * fit.sy * dpr;
-      var px = function (c) { return (c + 0.5) * sx_ + fit.ox * dpr; }, py = function (r) { return (r + 0.5) * sy_ + fit.oy * dpr; };
-      var cx = px(col), cy = py(row), r = 6 * dpr;
-      ctx.lineWidth = 1.5 * dpr;
+      canvas.width = rect.width * devicePixelRatio; canvas.height = rect.height * devicePixelRatio;
+      var ctx = canvas.getContext('2d'), sx_ = canvas.width / d.W * (d.W * d.scale / vw), sy_ = canvas.height / d.H * (d.H * d.scale / vh);
+      var cx = (col + 0.5) * sx_, cy = (row + 0.5) * sy_, r = 6 * devicePixelRatio;
+      ctx.lineWidth = 1.5 * devicePixelRatio;
       [['#000', 3], ['#fff', 1.5]].forEach(function (st) {
-        ctx.strokeStyle = st[0]; ctx.lineWidth = st[1] * dpr; ctx.beginPath();
+        ctx.strokeStyle = st[0]; ctx.lineWidth = st[1] * devicePixelRatio; ctx.beginPath();
         ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
       });
       var orow = d.a.open_rc[2 * o], ocol = d.a.open_rc[2 * o + 1], q = Math.max(4 * devicePixelRatio, 2 * sx_);
       ctx.strokeStyle = '#000'; ctx.lineWidth = 3 * devicePixelRatio;
-      ctx.strokeRect(px(ocol) - q, py(orow) - q, 2 * q, 2 * q);
+      ctx.strokeRect((ocol + 0.5) * sx_ - q, (orow + 0.5) * sy_ - q, 2 * q, 2 * q);
       ctx.strokeStyle = C_OPEN; ctx.lineWidth = 1.5 * devicePixelRatio;
-      ctx.strokeRect(px(ocol) - q, py(orow) - q, 2 * q, 2 * q);
+      ctx.strokeRect((ocol + 0.5) * sx_ - q, (orow + 0.5) * sy_ - q, 2 * q, 2 * q);
       draw(ours, meas, d.times[ti], k);
     }
 
@@ -169,7 +146,7 @@
       }
       line(meas, C_MEAS);
       line(ours, C_OURS, '5 3');
-      var leg = [[C_OURS, '5 3', 'Ours, t = ' + t.toFixed(2)],
+      var leg = [[C_OURS, '5 3', 'Reconstructed, t = ' + t.toFixed(2)],
                  [C_MEAS, 'none', (data.meas_fit ? 'Measured, nearest opening (scaled)' : 'Ground truth, nearest sample') + ', t = ' + k]];
       leg.forEach(function (e, i) {
         var y = 9 + i * 13;
@@ -189,7 +166,7 @@
       update();
     });
     video.addEventListener('pointerleave', function () {
-      inside = false; clearOverlay(); shownTime = null;
+      inside = false; clearOverlay();
       var p = video.play(); if (p && p.catch) p.catch(function () {});
     });
   }
