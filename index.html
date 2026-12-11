@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="NS²TM jointly recovers a hyperspectral scene and its motion dynamics from dual-camera measurements without paired training data.">
+  <meta name="keywords" content="hyperspectral imaging, neural fields, compressive imaging, NS2TM">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NS²TM | Dynamic Compressive Hyperspectral Imaging</title>
+  <meta name="claude:search" content="Academic project page for a computer vision paper on dynamic compressive hyperspectral imaging with a neural spectral-space-time model. Visitors watch looping reconstruction videos, read the abstract, see the method overview and key result figures, and copy a BibTeX citation. Minimal white layout in the style of the Nerfies research project website template.">
+  <link rel="artifact-thumbnail" href="videos/red_box_poster.jpg">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <style>
+    .icon svg { width: 1em; height: 1em; fill: currentColor; }
+    .results-band .item { overflow: hidden; border: 1px solid #bbb; border-radius: 10px; font-size: 0; }
+    .results-band video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+    .results-band .label { font-size: 0.9rem; color: #555; text-align: center; margin-top: 0.4rem; font-family: 'Google Sans', sans-serif; }
+    .figure-img { width: 100%; border-radius: 6px; }
+    .button[disabled] { pointer-events: none; }
+    .figure-caption { margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Neural spectral-space-time model for dynamic compressive hyperspectral imaging</h1>
+          <div class="is-size-5 publication-authors">
+            <!-- Replace href="#" with each author's homepage -->
+            <span class="author-block"><a href="#">Rawan Al Kubaisy</a>,</span>
+            <span class="author-block"><a href="#">Jazzlin Yee</a>,</span>
+            <span class="author-block"><a href="#">Kristina Monakhova</a></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Cornell University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="./pdf/NS2TM_paper.pdf" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Add the arXiv link when it is available -->
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm64 236c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12v8zm0-64c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12v8zm0-72v8c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12zm96-114.1v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9z"/></svg></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code not released yet: when it is, add href="..." and remove disabled/aria-disabled and "(coming soon)" -->
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Code coming soon">
+                  <span class="icon"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.4 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg></span>
+                  <span>Code (coming soon)</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-light is-small results-band">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns">
+        <div class="column">
+          <div class="item"><video autoplay muted loop playsinline poster="videos/red_box_poster.jpg"><source src="videos/red_box.mp4" type="video/mp4"></video></div>
+          <p class="label">Real</p>
+        </div>
+        <div class="column">
+          <div class="item"><video autoplay muted loop playsinline poster="videos/flower_cloth_poster.jpg"><source src="videos/flower_cloth.mp4" type="video/mp4"></video></div>
+          <p class="label">Real</p>
+        </div>
+        <div class="column">
+          <div class="item"><video autoplay muted loop playsinline poster="videos/dynaspec_cloth_poster.jpg"><source src="videos/dynaspec_cloth.mp4" type="video/mp4"></video></div>
+          <p class="label">Synthetic</p>
+        </div>
+      </div>
+      <h2 class="subtitle has-text-centered teaser">
+        NS²TM jointly recovers a hyperspectral scene and its motion dynamics, and can query intermediate time-frames between measured frames.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We propose a neural spectral-space-time model (NS²TM) that jointly recovers a hyperspectral scene and its motion dynamics without paired training data. We test our method on a dual-camera hyperspectral imaging system that pairs sparse, high-resolution spectral samples with RGB guide images. Our method learns a continuous neural representation using an implicit coordinate-based network to predict a full hyperspectral image or video from incomplete hyperspectral samples. Scene motion improves spectral sampling and boosts hyperspectral recovery over static scenes.
+          </p>
+          <p>
+            With our continuous representation, we can query intermediate time-frames and spectral samples between measured frames. We validate our technique on hyperspectral datasets as well as a lab prototype dual-camera system. Our method improves hyperspectral recovery on both static and dynamic scenes, with 2× improvement in spectral similarity and 9dB improvement in PSNR on dynamic hyperspectral scenes over prior methods.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Method. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method</h2>
+        <img class="figure-img" src="assets/overview.jpg" alt="Overview of the dual-camera optical setup and the NS2TM model.">
+        <div class="content has-text-justified figure-caption">
+          <p>
+            (a) A dual-camera optical system measures high-resolution spectral samples at sparse spatial locations using a coded aperture, dispersive element, and a monochrome camera, and captures a color image with a guide RGB camera. (b) Our neural spectral-space-time model (NS²TM) estimates a consistent hyperspectral scene and its associated motion dynamics. Training is self-supervised: we optimize the model by comparing real dual-camera measurements with predicted measurements generated by passing the recovered hypercube through a differentiable imaging forward model for both optical paths.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Synthetic results. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Results</h2>
+        <h3 class="title is-4">Synthetic static scenes</h3>
+        <div class="columns is-centered">
+          <div class="column is-two-thirds">
+            <img class="figure-img" src="assets/cave_static.jpg" loading="lazy" alt="Static reconstruction of a CAVE scene compared with SASSI and ground truth, with SAM maps and spectra.">
+          </div>
+        </div>
+        <div class="content has-text-justified figure-caption">
+          <p>
+            On a scene from the CAVE dataset with complex details, our method outperforms SASSI and has better spectral similarity (SAM) with the ground truth.
+          </p>
+        </div>
+
+        <h3 class="title is-4">Real dynamic scenes</h3>
+        <div class="columns is-centered">
+          <div class="column is-two-thirds">
+            <img class="figure-img" src="assets/dynamic_meas.jpg" loading="lazy" alt="Real dynamic scene reconstruction at two measured and one unmeasured time point, with spectra compared against a spectrometer.">
+          </div>
+        </div>
+        <div class="content has-text-justified figure-caption">
+          <p>
+            We use our NS²TM model to recover a hyperspectral scene from dual-camera measurements of a moving object. We visualize the recovered hypercube at two measured and one unmeasured time points, plotting the rendered RGB image (gamma corrected) and spectra at several points. We take spectrometer measurements at several points as ground truth.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{alkubaisy2026ns2tm,
+  author    = {Al Kubaisy, Rawan and Yee, Jazzlin and Monakhova, Kristina},
+  title     = {Neural Spectral-Space-Time Model for Dynamic Compressive Hyperspectral Imaging},
+  note      = {Preprint},
+  year      = {2026},
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            It is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
